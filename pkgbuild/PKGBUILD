@@ -1,68 +1,10 @@
 # Maintainer: Bruno Goncalves <bigbruno@gmail.com>
-# Altered: 2023/10/02
 
 pkgname=big-store
 pkgver=$(date +%y.%m.%d)
 pkgrel=$(date +%H%M)
 arch=('any')
 license=('GPL')
-pkgdesc="A friendly interface using bigbashview and that uses a large part of pamac resources to offer users a practical and simple interface"
+pkgdesc="Transitional package: Pamac replaces Big Store"
 url="https://github.com/biglinux/$pkgname"
-source=("git+${url}.git")
-depends=('bc'
-	'bigbashview'
-	'bigcontrolcenter-base'
-	'bigsudo'
-	'curl'
-	'force-upgrade'
-	'gawk'
-	'grep'
-	'jq'
-	'pamac-gtk'
-	'paru'
-	'parallel'
-	'python-gobject'
-	'rxvt-unicode'
-	'sed'
-	'flatpak'
-	'ttf-comfortaa'
-	'ttf-ubuntu-font-family'
-	'xorg-xwininfo'
-	'xorg-xwininfo'
-	'xorg-xrandr'
-	'wmctrl'
-	'yay'
-	'sqlite'
-	'translate-shell')
-depends_x86_64=('xsetprop' 'xtermset')
-optdepends=('libpamac-snap-plugin'
-	'libpamac-flatpak-plugin'
-	'pamac-snap-plugin'
-	'pamac-flatpak-plugin')
-md5sums=(SKIP)
-
-package() {
-	# Verify default folder
-	if [ -d "${srcdir}/${pkgname}/${pkgname}" ]; then
-		InternalDir="${srcdir}/${pkgname}/${pkgname}"
-	else
-		InternalDir="${srcdir}/${pkgname}"
-	fi
-
-	# Copy files
-	if [ -d "${InternalDir}/usr" ]; then
-		cp -r "${InternalDir}/usr" "${pkgdir}/"
-	fi
-
-	if [ -d "${InternalDir}/etc" ]; then
-		cp -r "${InternalDir}/etc" "${pkgdir}/"
-	fi
-
-	if [ -d "${InternalDir}/opt" ]; then
-		cp -r "${InternalDir}/opt" "${pkgdir}/"
-	fi
-
-	# Add link to bin path
-	mkdir "${pkgdir}/usr/bin"
-	ln -s "/usr/share/bigbashview/bcc/apps/big-store/big-store-start.sh" "${pkgdir}/usr/bin/big-store"
-}
+depends=('pamac-gtk')
