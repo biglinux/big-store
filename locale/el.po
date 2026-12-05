@@ -1,0 +1,32 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-store\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: big-store/usr/bin/big-store
+msgid "Big Store has been discontinued"
+msgstr "Το Big Store δεν υποστηρίζεται πλέον"
+
+#: big-store/usr/bin/big-store
+#, python-brace-format
+msgid ""
+"Pamac has been redesigned as a new version and replaces Big Store. To install and remove programs, open “{0}” in the system menu.\n"
+"\n"
+"Remove Big Store to take its icon out of the menu."
+msgstr ""
+"Το Pamac ανασχεδιάστηκε σε νέα έκδοση και αντικαθιστά το Big Store. Για να εγκαταστήσετε και να αφαιρέσετε προγράμματα, ανοίξτε το «{0}» από το μενού του συστήματος.\n"
+"\n"
+"Αφαιρέστε το Big Store για να φύγει το εικονίδιό του από το μενού."
+
+#: big-store/usr/bin/big-store
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#: big-store/usr/bin/big-store
+msgid "Remove Big Store"
+msgstr "Αφαίρεση του Big Store"

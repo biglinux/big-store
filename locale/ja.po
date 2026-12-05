@@ -1,0 +1,32 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-store\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: big-store/usr/bin/big-store
+msgid "Big Store has been discontinued"
+msgstr "Big Store の提供は終了しました"
+
+#: big-store/usr/bin/big-store
+#, python-brace-format
+msgid ""
+"Pamac has been redesigned as a new version and replaces Big Store. To install and remove programs, open “{0}” in the system menu.\n"
+"\n"
+"Remove Big Store to take its icon out of the menu."
+msgstr ""
+"Pamac は新しいバージョンに作り直され、Big Store に代わります。プログラムのインストールと削除には、システムメニューの「{0}」を開いてください。\n"
+"\n"
+"メニューからアイコンを消すには、Big Store を削除してください。"
+
+#: big-store/usr/bin/big-store
+msgid "Close"
+msgstr "閉じる"
+
+#: big-store/usr/bin/big-store
+msgid "Remove Big Store"
+msgstr "Big Store を削除"

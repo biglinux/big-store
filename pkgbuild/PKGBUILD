@@ -1,68 +1,27 @@
 # Maintainer: Bruno Goncalves <bigbruno@gmail.com>
-# Altered: 2023/10/02
 
 pkgname=big-store
 pkgver=$(date +%y.%m.%d)
 pkgrel=$(date +%H%M)
 arch=('any')
-license=('GPL')
-pkgdesc="A friendly interface using bigbashview and that uses a large part of pamac resources to offer users a practical and simple interface"
+license=('GPL-3.0-or-later')
+pkgdesc="Transitional package: says Pamac replaces Big Store and offers its removal"
 url="https://github.com/biglinux/$pkgname"
+# BigLinux's Pamac provides pamac-manager and takes --remove; Manjaro's does not.
+depends=('pamac-manager>=11.99' 'python-gobject' 'libadwaita')
+makedepends=('git' 'gettext')
 source=("git+${url}.git")
-depends=('bc'
-	'bigbashview'
-	'bigcontrolcenter-base'
-	'bigsudo'
-	'curl'
-	'force-upgrade'
-	'gawk'
-	'grep'
-	'jq'
-	'pamac-gtk'
-	'paru'
-	'parallel'
-	'python-gobject'
-	'rxvt-unicode'
-	'sed'
-	'flatpak'
-	'ttf-comfortaa'
-	'ttf-ubuntu-font-family'
-	'xorg-xwininfo'
-	'xorg-xwininfo'
-	'xorg-xrandr'
-	'wmctrl'
-	'yay'
-	'sqlite'
-	'translate-shell')
-depends_x86_64=('xsetprop' 'xtermset')
-optdepends=('libpamac-snap-plugin'
-	'libpamac-flatpak-plugin'
-	'pamac-snap-plugin'
-	'pamac-flatpak-plugin')
-md5sums=(SKIP)
+sha256sums=('SKIP')
 
 package() {
-	# Verify default folder
-	if [ -d "${srcdir}/${pkgname}/${pkgname}" ]; then
-		InternalDir="${srcdir}/${pkgname}/${pkgname}"
-	else
-		InternalDir="${srcdir}/${pkgname}"
-	fi
-
-	# Copy files
-	if [ -d "${InternalDir}/usr" ]; then
-		cp -r "${InternalDir}/usr" "${pkgdir}/"
-	fi
-
-	if [ -d "${InternalDir}/etc" ]; then
-		cp -r "${InternalDir}/etc" "${pkgdir}/"
-	fi
-
-	if [ -d "${InternalDir}/opt" ]; then
-		cp -r "${InternalDir}/opt" "${pkgdir}/"
-	fi
-
-	# Add link to bin path
-	mkdir "${pkgdir}/usr/bin"
-	ln -s "/usr/share/bigbashview/bcc/apps/big-store/big-store-start.sh" "${pkgdir}/usr/bin/big-store"
+    cd "${srcdir}/${pkgname}" || return
+    cp -a big-store/usr "${pkgdir}/"
+    local po lang
+    for po in locale/*.po; do
+        lang=${po##*/}
+        lang=${lang%.po}
+        install -d "${pkgdir}/usr/share/locale/${lang}/LC_MESSAGES"
+        msgfmt --check -o "${pkgdir}/usr/share/locale/${lang}/LC_MESSAGES/big-store.mo" "${po}"
+    done
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }

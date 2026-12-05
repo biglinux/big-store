@@ -1,10 +1,25 @@
 # big-store
 
-EN - Interface made in BigBashView that makes it easy to install or remove programs in BigLinux.
+Big Store, the BigBashView store, is retired: it searched and showed native
+packages through libpamac, which Pamac no longer ships. The store's code
+remains in this repository's history.
 
-PT - Interface feita em BigBashView que facilita instalar ou remover programas no BigLinux.
+The `big-store` package now keeps only its menu entry. Opening it tells that
+Big Store was discontinued and that the new Pamac replaces it, naming Pamac as
+the system menu shows it (read from Pamac's own menu entry, in the person's
+language). Its **Remove Big Store** button opens Pamac's removal review for
+`big-store`, which takes the icon out of the menu.
 
-![01](https://user-images.githubusercontent.com/6098501/178169096-642c4575-a9fd-4af0-82be-ee98bbd7ef2d.jpeg)
-![02](https://user-images.githubusercontent.com/6098501/178169098-5e644f62-ecc7-41cd-9ce6-e96a7c2988f5.jpeg)
-![03](https://user-images.githubusercontent.com/6098501/178169099-c8e8230c-0b4d-4cb5-b690-27aaaa3120b3.jpeg)
-![04](https://user-images.githubusercontent.com/6098501/178169100-6584d6a0-ca27-4dd0-920a-d8942fb30051.jpeg)
+| Path | What |
+|---|---|
+| `big-store/usr/bin/big-store` | the notice, a small libadwaita window |
+| `big-store/usr/share/applications/big-store.desktop` | the menu entry |
+| `locale/` | the notice's translations, compiled when the package is built |
+
+After editing the notice's text, refresh the template and the catalogs:
+
+```bash
+xgettext --language=Python --from-code=UTF-8 --add-location=file \
+    --package-name=big-store -o locale/big-store.pot big-store/usr/bin/big-store
+for po in locale/*.po; do msgmerge -q --update --backup=none --add-location=file "$po" locale/big-store.pot; done
+```
