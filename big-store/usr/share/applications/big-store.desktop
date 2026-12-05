@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Big Store
+Name[bg]=Магазин за приложения
+Name[cs]=Obchod s aplikacemi
+Name[el]=Κατάστημα εφαρμογών
+Name[he]=חנות האפליקציות
+Name[ja]=アプリストア
+Name[ko]=앱 스토어
+Name[ru]=Магазин приложений
+Name[uk]=Магазин додатків
+Name[zh_CN]=应用商店
+Name[zh_TW]=應用商店
+Exec=big-store
+Icon=big-store
+Categories=Settings;
+StartupNotify=true
+Terminal=false

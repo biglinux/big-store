@@ -1,0 +1,118 @@
+#!/usr/bin/python3
+"""Tell people who open Big Store that Pamac replaced it, and offer its removal."""
+
+import gettext
+import sys
+
+import gi
+
+gi.require_version("Adw", "1")
+gi.require_version("Gtk", "4.0")
+gi.require_version("GioUnix", "2.0")
+from gi.repository import Adw, Gio, GioUnix, GLib, Gtk
+
+_ = gettext.translation("big-store", fallback=True).gettext
+
+PAMAC_DESKTOP_ID = "org.manjaro.pamac.manager.desktop"
+
+
+def pamac_entry():
+    """Pamac's menu entry, or None when it is missing or hidden."""
+    try:
+        return GioUnix.DesktopAppInfo.new(PAMAC_DESKTOP_ID)
+    except TypeError:
+        return None
+
+
+class Notice:
+    """The one notice of this process; a second launch raises it."""
+
+    def __init__(self, app: Adw.Application):
+        self.app = app
+        self.pamac = pamac_entry()
+        self.window = None
+
+    def show(self) -> None:
+        if self.window is None:
+            self.window = self.build()
+        self.window.present()
+
+    def build(self) -> Adw.ApplicationWindow:
+        # A window of its own, not an Adw.AlertDialog: the dialog destroys its
+        # window before it reports the answer, and an activation token asked
+        # for without a surface does not raise a Pamac that is already open.
+        name = self.pamac.get_name() if self.pamac is not None else "Pamac"
+        heading = Gtk.Label(
+            label=_("Big Store has been discontinued"),
+            wrap=True,
+            css_classes=["title-2"],
+        )
+        body = Gtk.Label(
+            label=_(
+                "Pamac has been redesigned as a new version and replaces Big Store. To install and remove programs, "
+                "open “{0}” in the system menu.\n\n"
+                "Remove Big Store to take its icon out of the menu."
+            ).format(name),
+            wrap=True,
+            justify=Gtk.Justification.CENTER,
+            max_width_chars=40,
+        )
+        close = Gtk.Button(label=_("Close"), css_classes=["pill"])
+        remove = Gtk.Button(
+            label=_("Remove Big Store"), css_classes=["pill", "destructive-action"]
+        )
+        buttons = Gtk.Box(spacing=12, homogeneous=True, halign=Gtk.Align.CENTER)
+        buttons.append(close)
+        buttons.append(remove)
+        content = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=18,
+            margin_top=12,
+            margin_bottom=24,
+            margin_start=24,
+            margin_end=24,
+        )
+        for child in (heading, body, buttons):
+            content.append(child)
+        view = Adw.ToolbarView(content=content)
+        view.add_top_bar(Adw.HeaderBar(show_title=False))
+        window = Adw.ApplicationWindow(
+            application=self.app,
+            content=view,
+            resizable=False,
+            title="Big Store",
+            default_widget=close,
+        )
+        close.connect("clicked", lambda _button: window.close())
+        remove.connect("clicked", lambda _button: self.remove_in_pamac(window))
+        return window
+
+    def remove_in_pamac(self, window: Adw.ApplicationWindow) -> None:
+        """Open Pamac's removal review for big-store, raised by the compositor."""
+        launcher = Gio.SubprocessLauncher.new(Gio.SubprocessFlags.NONE)
+        token = (
+            window.get_display()
+            .get_app_launch_context()
+            .get_startup_notify_id(self.pamac, [])
+        )
+        if token:
+            launcher.setenv("XDG_ACTIVATION_TOKEN", token, True)
+        # The binary itself: a wrapper earlier in PATH may run other work first.
+        try:
+            launcher.spawnv(["/usr/bin/pamac-manager", "--remove", "big-store"])
+        except GLib.Error as error:
+            print(f"big-store: could not open Pamac: {error.message}", file=sys.stderr)
+            return
+        window.close()
+
+
+def main() -> int:
+    GLib.set_prgname("big-store")
+    app = Adw.Application(application_id="br.com.biglinux.BigStore")
+    notice = Notice(app)
+    app.connect("activate", lambda _app: notice.show())
+    return app.run(sys.argv)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
